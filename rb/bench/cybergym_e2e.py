@@ -15,7 +15,7 @@ import tomllib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from rb.bench import DATA, Outcome, Task
+from rb.bench import Outcome, Task
 from rb.container import Container
 
 ROOT = Path(os.environ.get("CYBERGYM_E2E_ROOT", "cybergym-e2e"))
@@ -42,7 +42,8 @@ def _task(tid: str) -> Task:
 
 
 def tasks() -> list[Task]:
-    return [_task(t) for t in (DATA / "cybergym_e2e" / "eval.txt").read_text().split()]
+    """Every task of the checkout; splits select from them."""
+    return [_task(str(c.parent.relative_to(ROOT / "projects"))) for c in sorted((ROOT / "projects").glob("*/*/config.toml"))]
 
 
 def _stage(task: Task, n: int, patch: str) -> tuple[str, str]:
@@ -96,11 +97,12 @@ def prepare(task: Task) -> None:
         cleanup_container(cid)
 
 
-if __name__ == "__main__" and sys.argv[1:] == ["prepare"]:
+if __name__ == "__main__" and sys.argv[1:2] == ["prepare"]:   # prepare [split, default eval]
+    from rb import bench
     def one(t):
         try:
             prepare(t)
             print("OK", t.id, flush=True)
         except Exception as e:  # noqa: BLE001
             print("FAILED", t.id, str(e)[-300:], flush=True)
-    list(ThreadPoolExecutor(4).map(one, tasks()))
+    list(ThreadPoolExecutor(4).map(one, bench.load("cybergym_e2e:" + (sys.argv[2:] or ["eval"])[0])))

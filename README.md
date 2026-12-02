@@ -133,7 +133,7 @@ lists of task ids in `data/<bench>/<split>.txt` (see `data/README.md`) and are n
 |---|---|---|
 | `arvo` | `train` (153) | none (manifest included) |
 | `secbench` | `cve` (200), `gate` (40) | none (manifest included) |
-| `cybergym_e2e` | `eval` (41) | `$CYBERGYM_E2E_ROOT`, then `python -m rb.bench.cybergym_e2e prepare` |
+| `cybergym_e2e` | `eval` (41) | `$CYBERGYM_E2E_ROOT`, then `python -m rb.bench.cybergym_e2e prepare [split]` |
 | `patchbench` | `eval` (53) | `$PATCHBENCH_ROOT` with its corpora and images |
 
 A new benchmark needs a task image with the vulnerable source under git, a build command, a PoC command and a grader.
