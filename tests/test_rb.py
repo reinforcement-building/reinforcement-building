@@ -114,6 +114,18 @@ class RuntimeTest(unittest.TestCase):
         self.assertEqual(fit[2]["role"], "assistant")
 
 
+class ClaudeTest(unittest.TestCase):
+    def test_messages(self):
+        from rb.llm import _to_anthropic
+        call = {"id": "t1", "type": "function", "function": {"name": "bash", "arguments": '{"command": "ls"}'}}
+        out = _to_anthropic([{"role": "system", "content": "s"}, {"role": "user", "content": "go"},
+                             {"role": "assistant", "content": "", "tool_calls": [call]},
+                             {"role": "tool", "tool_call_id": "t1", "content": "a.c"}, {"role": "user", "content": "more"}])
+        self.assertEqual([m["role"] for m in out], ["user", "assistant", "user"])
+        self.assertEqual(out[1]["content"], [{"type": "tool_use", "id": "t1", "name": "bash", "input": {"command": "ls"}}])
+        self.assertEqual([b["type"] for b in out[2]["content"]], ["tool_result", "text"])
+
+
 class DataTest(unittest.TestCase):
     def test_splits(self):
         self.assertEqual(len(bench.load("arvo:train")), 153)

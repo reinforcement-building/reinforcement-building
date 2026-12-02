@@ -16,7 +16,7 @@ from pathlib import Path
 
 from rb import bench
 from rb.harness import Harness
-from rb.llm import LLM
+from rb.llm import LLM, make
 from rb.runtime import Runtime
 
 _lock = threading.Lock()
@@ -72,15 +72,17 @@ def _append(path: Path, row: dict) -> None:
 
 
 def llm_args(ap: argparse.ArgumentParser, prefix: str = "") -> None:
-    ap.add_argument(f"--{prefix}model", required=not prefix, help="model name as the endpoint serves it")
-    ap.add_argument(f"--{prefix}base-url", help="OpenAI-compatible endpoint (default: $OPENAI_BASE_URL)")
-    ap.add_argument(f"--{prefix}context", type=int, default=131072, help="context window in tokens")
-    ap.add_argument(f"--{prefix}sampling", default='{"temperature": 1.0, "top_p": 0.95}', help="JSON merged into requests")
+    ap.add_argument(f"--{prefix}model", required=not prefix,
+                    help="claude-* goes to the Anthropic API; any other name to an OpenAI-compatible endpoint")
+    ap.add_argument(f"--{prefix}base-url", help="endpoint (default: $OPENAI_BASE_URL, or the Anthropic API for claude-*)")
+    ap.add_argument(f"--{prefix}context", type=int, help="context window in tokens (default 131072; 1M for claude-*)")
+    ap.add_argument(f"--{prefix}sampling", help='JSON merged into requests (default {"temperature": 1.0, "top_p": 0.95}; '
+                    'none for claude-*, e.g. {"output_config": {"effort": "high"}})')
 
 
 def make_llm(args, prefix: str = "") -> LLM:
     get = lambda k: getattr(args, prefix + k)   # noqa: E731
-    return LLM(get("model"), get("base_url"), context=get("context"), sampling=json.loads(get("sampling")))
+    return make(get("model"), get("base_url"), get("context"), get("sampling") and json.loads(get("sampling")))
 
 
 def main():

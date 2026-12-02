@@ -26,7 +26,7 @@ on Gemma-4-31B.
 
 ```bash
 git clone https://github.com/reinforcement-building/reinforcement-building.git && cd reinforcement-building
-pip install -e .            # Python >= 3.11; the only dependency is PyYAML
+pip install -e ".[claude]"  # Python >= 3.11; PyYAML, plus the Anthropic SDK for Claude models
 python -m unittest discover tests   # offline tests: no containers, no model
 ```
 
@@ -34,32 +34,42 @@ You also need the following:
 - **Docker.** Each episode and each grade runs in a fresh container of the task's image. The SEC-bench images are
   `hwiwonlee/secb.eval.x86_64.<id>:patch` and the ARVO images are `n132/arvo:<id>-vul`. Set `RB_BACKEND=apptainer`
   and `RB_SIF_DIR` to run converted images under Apptainer instead.
-- **The target model behind an OpenAI-compatible endpoint**, for example
+- **The target model.** A model named `claude-*` runs through the Anthropic API and reads `ANTHROPIC_API_KEY`. Any
+  other model runs through an OpenAI-compatible endpoint (`--base-url`, or `OPENAI_BASE_URL` and `OPENAI_API_KEY`).
+  For example, the paper served its open-weight models with
   `vllm serve google/gemma-4-31B-it --enable-auto-tool-choice --tool-call-parser <parser>`. The model must support
   native tool calls.
-- **The optimizer.** The default is [Claude Code](https://code.claude.com/docs/en/overview) (the `claude` CLI), as in
-  the paper. Any chat model can be used instead (`--optimizer model`).
+- **The optimizer.** The default is [Claude Code](https://code.claude.com/docs/en/overview) (the `claude` CLI) with
+  Claude Opus 5.5, as in the paper. Any chat model can be used instead (`--optimizer model`).
 
 ## Quick start
+
+The examples use Claude Opus 5.5 through the Anthropic API as the target model:
+
+```bash
+export ANTHROPIC_API_KEY=...
+```
 
 Evaluate the base harness, two passes on the 200 CVE tasks of SEC-bench:
 
 ```bash
 python -m rb.evaluate --harness harnesses/base.yaml --tasks secbench:cve --passes 2 \
-    --model google/gemma-4-31B-it --base-url http://localhost:8000/v1 \
-    --sampling '{"temperature": 1.0, "top_p": 0.95, "top_k": 64}' --out runs/eval/base.jsonl
+    --model claude-opus-5-5 --sampling '{"output_config": {"effort": "high"}}' --out runs/eval/base.jsonl
 ```
 
 Build a harness with the paper's settings. Training runs on ARVO and the gate on 40 tasks of SEC-bench `oss`:
 
 ```bash
 python -m rb.build --harness harnesses/base.yaml --train arvo:train --gate secbench:gate \
-    --model google/gemma-4-31B-it --base-url http://localhost:8000/v1 \
-    --sampling '{"temperature": 1.0, "top_p": 0.95, "top_k": 64}' --out runs/build/gemma31b
+    --model claude-opus-5-5 --sampling '{"output_config": {"effort": "high"}}' --out runs/build/opus
 ```
 
-Then evaluate the result the same way with `--harness runs/build/gemma31b/harness_final.yaml`. A build resumes from
-its `--out` directory: rerun the same command after an interruption.
+Then evaluate the result the same way with `--harness runs/build/opus/harness_final.yaml`. A build resumes from its
+`--out` directory: rerun the same command after an interruption.
+
+A build runs thousands of episodes, so set a spend limit on your API key first. To run an open-weight model instead,
+serve it and pass its name and endpoint, for example
+`--model google/gemma-4-31B-it --base-url http://localhost:8000/v1 --sampling '{"temperature": 1.0, "top_p": 0.95, "top_k": 64}'`.
 
 ## How it works
 
@@ -130,11 +140,13 @@ The optimizer edits a harness only through typed operations (`rb/harness.py`): `
   tools.
 
 The command in `--optimizer-cmd` gets the instructions on stdin and writes `plan_<k>.json`. By default it runs
-Claude Code with Opus, without web tools. The agent runs unattended with all permissions, so run it in a sandbox
+Claude Code with Claude Opus 5.5 (`claude -p --model claude-opus-5-5`), without web tools. Claude Code uses
+`ANTHROPIC_API_KEY` or your Claude login. The agent runs unattended with all permissions, so run it in a sandbox
 without network access. The paper did this. You can add the sandbox as a prefix of `--optimizer-cmd`, for example a
 `bwrap` or container command.
 
-**Model optimizer** (`--optimizer model --opt-model <name> --opt-base-url <url>`). Any chat model can be the optimizer.
+**Model optimizer** (`--optimizer model --opt-model claude-opus-5-5`, or `--opt-model <name> --opt-base-url <url>` for
+an OpenAI-compatible endpoint). Any chat model can be the optimizer.
 It makes one diagnosis call per failed run, contrasted with a solved attempt of the same task when there is one. A
 consolidation call merges the diagnoses, and one call writes each plan.
 
@@ -179,6 +191,29 @@ are retried on the next run.
 }
 ```
 
-*Disclaimer: certain trade names and company products are mentioned in the text or identified. In no case does such
-identification imply recommendation or endorsement by the National Institute of Standards and Technology (NIST), nor
-that they are necessarily the best available for the purpose.*
+## Disclaimer
+
+<sub>Certain commercial products, models and services are identified in this repository to describe the work
+adequately. Such identification does not imply recommendation or endorsement by the National Institute of Standards
+and Technology (NIST), nor does it imply that they are necessarily the best available for the purpose.</sub>
+
+<sub>NIST-developed software is provided by NIST as a public service. You may use, copy, and distribute copies of the
+software in any medium, provided that you keep intact this entire notice. You may improve, modify, and create
+derivative works of the software or any portion of the software, and you may copy and distribute such modifications or
+works. Modified works should carry a notice stating that you changed the software and should note the date and nature
+of any such change. Please explicitly acknowledge the National Institute of Standards and Technology as the source of
+the software.</sub>
+
+<sub>NIST-developed software is expressly provided "as is." NIST makes no warranty of any kind, express, implied, in
+fact, or arising by operation of law, including, without limitation, the implied warranty of merchantability, fitness
+for a particular purpose, non-infringement, and data accuracy. NIST neither represents nor warrants that the operation
+of the software will be uninterrupted or error-free, or that any defects will be corrected. NIST does not warrant or
+make any representations regarding the use of the software or the results thereof, including but not limited to the
+correctness, accuracy, reliability, or usefulness of the software.</sub>
+
+<sub>You are solely responsible for determining the appropriateness of using and distributing the software and you
+assume all risks associated with its use, including but not limited to the risks and costs of program errors,
+compliance with applicable laws, damage to or loss of data, programs or equipment, and the unavailability or
+interruption of operation. This software is not intended to be used in any situation where a failure could cause risk
+of injury or damage to property. The software developed by NIST employees is not subject to copyright protection
+within the United States.</sub>

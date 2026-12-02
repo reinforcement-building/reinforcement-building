@@ -21,7 +21,7 @@ from pathlib import Path
 from rb import prompts
 from rb.llm import LLM
 
-CLAUDE = ("claude -p --model opus --permission-mode bypassPermissions --disallowedTools WebFetch WebSearch "
+CLAUDE = ("claude -p --model claude-opus-5-5 --permission-mode bypassPermissions --disallowedTools WebFetch WebSearch "
           "--output-format stream-json --verbose")
 
 
