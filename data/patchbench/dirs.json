@@ -1,0 +1,214 @@
+{
+"10084": [
+"/src/harfbuzz",
+"/src/harfbuzz"
+],
+"11351": [
+"/src/harfbuzz",
+"/src/harfbuzz"
+],
+"12419": [
+"/src/libxml2",
+"/src/libxml2"
+],
+"15270": [
+"/src/ffmpeg",
+"/src"
+],
+"15775": [
+"/src/imagemagick",
+"/src/imagemagick"
+],
+"20062": [
+"/src/open62541",
+"/src/open62541"
+],
+"20113": [
+"/src/arrow",
+"/src"
+],
+"20115": [
+"/src/arrow",
+"/src"
+],
+"20944": [
+"/src/harfbuzz",
+"/src/harfbuzz"
+],
+"23120": [
+"/src/libxml2",
+"/src/libxml2"
+],
+"23352": [
+"/src/rdkit",
+"/src/rdkit"
+],
+"23765": [
+"/src/libxml2",
+"/src/libxml2"
+],
+"24406": [
+"/src/rdkit",
+"/src/rdkit"
+],
+"25014": [
+"/src/libxml2",
+"/src/libxml2"
+],
+"25468": [
+"/src/ndpi",
+"/src"
+],
+"26015": [
+"/src/ndpi",
+"/src"
+],
+"29081": [
+"/src/ndpi",
+"/src"
+],
+"30250": [
+"/src/matio",
+"/src/matio"
+],
+"31189": [
+"/src/c-blosc2",
+"/src/c-blosc2"
+],
+"31241": [
+"/src/c-blosc2",
+"/src/c-blosc2"
+],
+"31591": [
+"/src/libredwg",
+"/src"
+],
+"32336": [
+"/src/c-blosc2",
+"/src/c-blosc2"
+],
+"32675": [
+"/src/selinux",
+"/src/selinux"
+],
+"33554": [
+"/src/wasm3",
+"/src/wasm3"
+],
+"35492": [
+"/src/selinux",
+"/src/selinux"
+],
+"35876": [
+"/src/php-src",
+"/src/php-src"
+],
+"36402": [
+"/src/harfbuzz",
+"/src/harfbuzz"
+],
+"4492": [
+"/src/librawspeed",
+"/src/librawspeed"
+],
+"45369": [
+"/src/php-src",
+"/src/php-src"
+],
+"46081": [
+"/src/imagemagick",
+"/src/imagemagick"
+],
+"46847": [
+"/src/libredwg",
+"/src"
+],
+"4764": [
+"/src/open62541",
+"/src/open62541"
+],
+"47655": [
+"/src/opensc",
+"/src/opensc"
+],
+"49259": [
+"/src/mruby",
+"/src"
+],
+"49433": [
+"/src/lcms",
+"/src/lcms"
+],
+"49602": [
+"/src/libredwg",
+"/src"
+],
+"50433": [
+"/src/c-blosc2",
+"/src/c-blosc2"
+],
+"50840": [
+"/src/lcms",
+"/src/lcms"
+],
+"56308": [
+"/src/wolfssl",
+"/src/wolfssl"
+],
+"56478": [
+"/src/libdwarf",
+"/src/libdwarf"
+],
+"56991": [
+"/src/mruby",
+"/src"
+],
+"57001": [
+"/src/assimp",
+"/src/assimp"
+],
+"58671": [
+"/src/harfbuzz",
+"/src/harfbuzz"
+],
+"60616": [
+"/src/opensc",
+"/src/opensc"
+],
+"61180": [
+"/src/PcapPlusPlus",
+"/src/PcapPlusPlus"
+],
+"61233": [
+"/src/PcapPlusPlus",
+"/src/PcapPlusPlus"
+],
+"62209": [
+"/src/rdkit",
+"/src/rdkit"
+],
+"63157": [
+"/src/libxml2",
+"/src/libxml2"
+],
+"63483": [
+"/src/libredwg",
+"/src"
+],
+"64111": [
+"/src/PcapPlusPlus",
+"/src/PcapPlusPlus"
+],
+"64579": [
+"/src/php-src",
+"/src/php-src"
+],
+"65032": [
+"/src/libxml2",
+"/src/libxslt"
+],
+"65528": [
+"/src/libjxl",
+"/src/libjxl"
+]
+}
