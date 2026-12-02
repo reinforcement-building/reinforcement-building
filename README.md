@@ -54,7 +54,7 @@ The build writes `runs/build/opus/harness_final.yaml` and resumes from its `--ou
 
 | Step | Actor | Code |
 |---|---|---|
-| 1. **Rollouts**: run Θ<sub>t</sub> on B new training tasks, n times each | target model | `rb/runtime.py`, `rb/evaluate.py` |
+| 1. **Rollouts**: run the current harness Θ<sub>t</sub> on B new training tasks, n times each | target model | `rb/runtime.py`, `rb/evaluate.py` |
 | 2. **Grade**: build, replay the PoC and its variants, LeakSanitizer and the seed corpus | execution oracle | `rb/bench/*.py` |
 | 3. **Diagnose**: read traces, oracle outputs and developer fixes; contrast attempts | optimizer | `rb/optimizer.py` |
 | 4. **Plan**: K alternative plans of at most b edits, with the ledger in context | optimizer | `rb/prompts.py` |
