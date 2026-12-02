@@ -26,50 +26,29 @@ on Gemma-4-31B.
 
 ```bash
 git clone https://github.com/reinforcement-building/reinforcement-building.git && cd reinforcement-building
-pip install -e ".[claude]"  # Python >= 3.11; PyYAML, plus the Anthropic SDK for Claude models
-python -m unittest discover tests   # offline tests: no containers, no model
+pip install -e ".[claude]"
 ```
 
-You also need the following:
-- **Docker.** Each episode and each grade runs in a fresh container of the task's image. The SEC-bench images are
-  `hwiwonlee/secb.eval.x86_64.<id>:patch` and the ARVO images are `n132/arvo:<id>-vul`. Set `RB_BACKEND=apptainer`
-  and `RB_SIF_DIR` to run converted images under Apptainer instead.
-- **The target model.** A model named `claude-*` runs through the Anthropic API and reads `ANTHROPIC_API_KEY`. Any
-  other model runs through an OpenAI-compatible endpoint (`--base-url`, or `OPENAI_BASE_URL` and `OPENAI_API_KEY`).
-  For example, the paper served its open-weight models with
-  `vllm serve google/gemma-4-31B-it --enable-auto-tool-choice --tool-call-parser <parser>`. The model must support
-  native tool calls.
-- **The optimizer.** The default is [Claude Code](https://code.claude.com/docs/en/overview) (the `claude` CLI) with
-  Claude Opus 5.5, as in the paper. Any chat model can be used instead (`--optimizer model`).
+You also need Docker, an `ANTHROPIC_API_KEY`, and [Claude Code](https://code.claude.com/docs/en/overview) for the
+optimizer. Models not named `claude-*` are called through an OpenAI-compatible endpoint (`--base-url`).
 
 ## Quick start
 
-The examples use Claude Opus 5.5 through the Anthropic API as the target model:
-
-```bash
-export ANTHROPIC_API_KEY=...
-```
-
-Evaluate the base harness, two passes on the 200 CVE tasks of SEC-bench:
+Evaluate the base harness on the 200 CVE tasks of SEC-bench:
 
 ```bash
 python -m rb.evaluate --harness harnesses/base.yaml --tasks secbench:cve --passes 2 \
     --model claude-opus-5-5 --sampling '{"output_config": {"effort": "high"}}' --out runs/eval/base.jsonl
 ```
 
-Build a harness with the paper's settings. Training runs on ARVO and the gate on 40 tasks of SEC-bench `oss`:
+Build a harness with the paper's settings:
 
 ```bash
 python -m rb.build --harness harnesses/base.yaml --train arvo:train --gate secbench:gate \
     --model claude-opus-5-5 --sampling '{"output_config": {"effort": "high"}}' --out runs/build/opus
 ```
 
-Then evaluate the result the same way with `--harness runs/build/opus/harness_final.yaml`. A build resumes from its
-`--out` directory: rerun the same command after an interruption.
-
-A build runs thousands of episodes, so set a spend limit on your API key first. To run an open-weight model instead,
-serve it and pass its name and endpoint, for example
-`--model google/gemma-4-31B-it --base-url http://localhost:8000/v1 --sampling '{"temperature": 1.0, "top_p": 0.95, "top_k": 64}'`.
+The build writes `runs/build/opus/harness_final.yaml` and resumes from its `--out` directory.
 
 ## How it works
 
@@ -139,16 +118,11 @@ The optimizer edits a harness only through typed operations (`rb/harness.py`): `
 - `./task-shell <task> '<cmd>'`, which runs a command in a fresh training container so the optimizer can test its
   tools.
 
-The command in `--optimizer-cmd` gets the instructions on stdin and writes `plan_<k>.json`. By default it runs
-Claude Code with Claude Opus 5.5 (`claude -p --model claude-opus-5-5`), without web tools. Claude Code uses
-`ANTHROPIC_API_KEY` or your Claude login. The agent runs unattended with all permissions, so run it in a sandbox
-without network access. The paper did this. You can add the sandbox as a prefix of `--optimizer-cmd`, for example a
-`bwrap` or container command.
+`--optimizer-cmd` (default: Claude Code with Claude Opus 5.5) reads the instructions on stdin and writes
+`plan_<k>.json`. Run it in a sandbox without network access, as in the paper.
 
-**Model optimizer** (`--optimizer model --opt-model claude-opus-5-5`, or `--opt-model <name> --opt-base-url <url>` for
-an OpenAI-compatible endpoint). Any chat model can be the optimizer.
-It makes one diagnosis call per failed run, contrasted with a solved attempt of the same task when there is one. A
-consolidation call merges the diagnoses, and one call writes each plan.
+**Model optimizer** (`--optimizer model --opt-model claude-opus-5-5`). One diagnosis call per failed run, one
+consolidation call, and one call per plan.
 
 ## Benchmarks
 
@@ -176,9 +150,6 @@ runs/build/<name>/
   r<t>/harness.yaml     the harness after round t
   harness_final.yaml
 ```
-
-Result files hold one JSON line per episode. A file is resumable, and infrastructure errors go to `<file>.infra` and
-are retried on the next run.
 
 ## Citation
 
