@@ -17,7 +17,7 @@ patches. The optimizer diagnoses the runs and writes K alternative plans of edit
 the plans. A paired gate on held-out tasks keeps the best candidate only if fresh runs confirm its gain.*
 
 Without updating any weights, RB improves the repair success rate of three open-weight models on three held-out
-benchmarks by 26% to 750% relative to the base harness (8.5 to 36.1 percentage points). On SEC-bench, it outperforms
+benchmarks by 26% to 750% relative to the base harness (10.6 to 36.1 percentage points). On SEC-bench, it outperforms
 ContraFix, the state-of-the-art harness builder for vulnerability repair, by 21% average relative for both Gemma-4
 models. Compared with RLVR on the same data, RB needs 7.4 times fewer training episodes to reach the same success rate
 on Gemma-4-31B.
