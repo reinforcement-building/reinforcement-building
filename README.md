@@ -13,6 +13,7 @@ Official implementation of **Reinforcement Building (RB)**
 [![project page](https://img.shields.io/badge/🌐_project-page-2F6FED?style=flat-square)](https://reinforcement-building.github.io)
 [![arxiv paper](https://img.shields.io/badge/📄_arxiv_paper-2611.36559-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.36559)
 [![paper artifacts](https://img.shields.io/badge/📦_paper-artifacts-475569?style=flat-square)](https://github.com/reinforcement-building/rb-paper-artifacts)
+[![license](https://img.shields.io/badge/⚖️_license-MIT-gray?style=flat-square)](LICENSE)
 
 ---
 
