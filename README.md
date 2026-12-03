@@ -8,7 +8,7 @@ held-out tasks. No model weights are updated.
 
 > **Reinforcement Building: Toward Self-Improving Harnesses for Defensive Software Security Agents**<br>
 > Amine Lbath, Aurelien Delaitre, Vadim Okun, Massih-Reza Amini<br>
-> [arXiv:2611.36559](https://arxiv.org/abs/2611.36559) · [PDF](https://arxiv.org/pdf/2611.36559)
+> [Project page](https://reinforcement-building.github.io) · [arXiv:2611.36559](https://arxiv.org/abs/2611.36559) · [PDF](https://arxiv.org/pdf/2611.36559) · [Paper artifacts](https://github.com/reinforcement-building/rb-paper-artifacts)
 
 ![One round of Reinforcement Building](docs/overview.png)
 
