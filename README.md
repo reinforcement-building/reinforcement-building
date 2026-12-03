@@ -27,7 +27,7 @@ Official implementation of **Reinforcement Building (RB)**
 RB automatically builds the harness of a defensive agent for a given model: its agents, tools, delegation edges, notes
 and runtime controls. In each round, RB runs the current harness on training vulnerabilities and grades every patch
 with an execution oracle. An optimizer agent then reads the runs and proposes edits, and a statistical gate keeps an
-edit only if it strictly improves the harness on held-out tasks. No model weights are updated.
+edit only if it strictly improves the harness on held-out tasks.
 
 Without updating any weights, RB improves the repair success rate of three open-weight models on three held-out
 benchmarks by a median of 77% relative to the base harness. On SEC-bench, it outperforms ContraFix, the
