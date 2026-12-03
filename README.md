@@ -1,20 +1,33 @@
-# Reinforcement Building
+<div align="center">
 
-**Reinforcement Building (RB)** automatically builds the harness of a defensive agent for a given model. A harness is
-the agents, tools, delegation edges, notes and runtime controls around the model. In each round, RB runs the current
-harness on training vulnerabilities and grades every patch with an execution oracle. An optimizer agent then reads the
-runs and proposes edits to the harness. A statistical gate keeps an edit only if it strictly improves the harness on
-held-out tasks. No model weights are updated.
+<img src="docs/logo.svg" alt="" width="84">
 
-> **Reinforcement Building: Toward Self-Improving Harnesses for Defensive Software Security Agents**<br>
-> Amine Lbath, Aurelien Delaitre, Vadim Okun, Massih-Reza Amini<br>
-> [Project page](https://reinforcement-building.github.io) · [arXiv:2611.36559](https://arxiv.org/abs/2611.36559) · [PDF](https://arxiv.org/pdf/2611.36559) · [Paper artifacts](https://github.com/reinforcement-building/rb-paper-artifacts)
+# Reinforcement Building: Toward Self-Improving Harnesses for Defensive Software Security Agents
 
-![One round of Reinforcement Building](docs/overview.png)
+Official implementation of **Reinforcement Building (RB)**
 
-*One round of RB. The target model runs the harness on training vulnerabilities. The execution oracle grades the
-patches. The optimizer diagnoses the runs and writes K alternative plans of edits. Deterministic checks filter and test
-the plans. A paired gate on held-out tasks keeps the best candidate only if fresh runs confirm its gain.*
+**Amine Lbath**<sup>1,2</sup> &nbsp;&middot;&nbsp; **Aurelien Delaitre**<sup>1</sup> &nbsp;&middot;&nbsp; **Vadim Okun**<sup>1</sup> &nbsp;&middot;&nbsp; **Massih-Reza Amini**<sup>2</sup>
+
+<sup>1</sup>*National Institute of Standards and Technology* &nbsp;&nbsp; <sup>2</sup>*Université Grenoble Alpes, CNRS*
+
+[![project page](https://img.shields.io/badge/🌐_project-page-2F6FED?style=flat-square)](https://reinforcement-building.github.io)
+[![arxiv paper](https://img.shields.io/badge/📄_arxiv_paper-2611.36559-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.36559)
+[![paper artifacts](https://img.shields.io/badge/📦_paper-artifacts-475569?style=flat-square)](https://github.com/reinforcement-building/rb-paper-artifacts)
+
+---
+
+### [Install](#install) &nbsp;&bull;&nbsp; [Quick start](#quick-start) &nbsp;&bull;&nbsp; [How it works](#how-it-works) &nbsp;&bull;&nbsp; [Harness](#the-harness) &nbsp;&bull;&nbsp; [Benchmarks](#benchmarks) &nbsp;&bull;&nbsp; [Citation](#citation)
+
+<p align="center">
+  <img src="docs/overview.png" alt="One round of Reinforcement Building" width="900">
+</p>
+
+</div>
+
+RB automatically builds the harness of a defensive agent for a given model: its agents, tools, delegation edges, notes
+and runtime controls. In each round, RB runs the current harness on training vulnerabilities and grades every patch
+with an execution oracle. An optimizer agent then reads the runs and proposes edits, and a statistical gate keeps an
+edit only if it strictly improves the harness on held-out tasks. No model weights are updated.
 
 Without updating any weights, RB improves the repair success rate of three open-weight models on three held-out
 benchmarks by a median of 77% relative to the base harness. On SEC-bench, it outperforms ContraFix, the
